@@ -95,9 +95,9 @@ export default function Dashboard({ user, data, onNavigate }: Props) {
           : "Upcoming Appointments",
       value: upcomingAppts.length,
       icon: Calendar,
-      iconColor: "text-blue-600",
-      valueColor: "text-blue-600",
-      bgColor: "bg-blue-50",
+      iconColor: "text-blue-300",
+      valueColor: "text-blue-300",
+      bgColor: "bg-blue-900/40",
       borderColor: "border-l-4 border-l-blue-500",
       action: "View Schedule",
       page: "appointments" as PageName,
@@ -112,9 +112,9 @@ export default function Dashboard({ user, data, onNavigate }: Props) {
           ? PATIENTS.length
           : activeMeds.length,
       icon: user.role === "doctor" || user.role === "nurse" ? Users : Activity,
-      iconColor: "text-emerald-600",
-      valueColor: "text-emerald-600",
-      bgColor: "bg-emerald-50",
+      iconColor: "text-emerald-300",
+      valueColor: "text-emerald-300",
+      bgColor: "bg-emerald-900/40",
       borderColor: "border-l-4 border-l-emerald-500",
       action:
         user.role === "doctor" || user.role === "nurse"
@@ -128,9 +128,9 @@ export default function Dashboard({ user, data, onNavigate }: Props) {
       title: "Flagged Lab Results",
       value: flaggedLabs.length,
       icon: FlaskConical,
-      iconColor: "text-orange-600",
-      valueColor: "text-orange-600",
-      bgColor: "bg-orange-50",
+      iconColor: "text-orange-300",
+      valueColor: "text-orange-300",
+      bgColor: "bg-orange-900/40",
       borderColor: "border-l-4 border-l-orange-500",
       action: "Review Results",
       page: "lab-results" as PageName,
@@ -139,9 +139,9 @@ export default function Dashboard({ user, data, onNavigate }: Props) {
       title: "Unread Notifications",
       value: unreadNotifs.length,
       icon: AlertTriangle,
-      iconColor: "text-red-600",
-      valueColor: "text-red-600",
-      bgColor: "bg-red-50",
+      iconColor: "text-red-300",
+      valueColor: "text-red-300",
+      bgColor: "bg-red-900/40",
       borderColor: "border-l-4 border-l-red-500",
       action: "View All",
       page: "notifications" as PageName,
@@ -230,7 +230,7 @@ export default function Dashboard({ user, data, onNavigate }: Props) {
             <div className="divide-y divide-border">
               {recentActivity.map((a) => (
                 <div key={a.id} className="flex items-center gap-3 px-6 py-3">
-                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xs font-bold flex-shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary text-xs font-bold flex-shrink-0">
                     {a.initials}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -270,29 +270,42 @@ export default function Dashboard({ user, data, onNavigate }: Props) {
           <CardContent>
             <ResponsiveContainer width="100%" height={200}>
               <LineChart data={vitalsForChart}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-                <XAxis dataKey="date" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} />
-                <Tooltip />
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="oklch(32 0.08 240)"
+                />
+                <XAxis
+                  dataKey="date"
+                  tick={{ fontSize: 11, fill: "oklch(72 0.015 240)" }}
+                />
+                <YAxis tick={{ fontSize: 11, fill: "oklch(72 0.015 240)" }} />
+                <Tooltip
+                  contentStyle={{
+                    background: "oklch(25 0.07 240)",
+                    border: "1px solid oklch(32 0.08 240)",
+                    color: "oklch(96 0.005 240)",
+                    borderRadius: "8px",
+                  }}
+                />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
                 <Line
                   type="monotone"
                   dataKey="Heart Rate"
-                  stroke="#2563EB"
+                  stroke="#60a5fa"
                   strokeWidth={2}
                   dot={{ r: 3 }}
                 />
                 <Line
                   type="monotone"
                   dataKey="Systolic BP"
-                  stroke="#EF4444"
+                  stroke="#f87171"
                   strokeWidth={2}
                   dot={{ r: 3 }}
                 />
                 <Line
                   type="monotone"
                   dataKey="Diastolic BP"
-                  stroke="#14B8A6"
+                  stroke="#34d399"
                   strokeWidth={2}
                   dot={{ r: 3 }}
                 />
@@ -327,7 +340,7 @@ export default function Dashboard({ user, data, onNavigate }: Props) {
                           month: "short",
                         })}
                       </p>
-                      <p className="text-2xl font-extrabold text-blue-600 leading-tight">
+                      <p className="text-2xl font-extrabold text-blue-300 leading-tight">
                         {new Date(appt.dateTime).getDate()}
                       </p>
                     </div>

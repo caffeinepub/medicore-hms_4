@@ -11,36 +11,36 @@
 
 @layer base {
   :root {
-    /* Medical blue/white palette - OKLCH tokens */
-    --background: 96.5 0.018 230;
-    --foreground: 22 0.02 250;
+    /* Deep orange sidebar/header + light main content */
+    --background: 98 0.005 240;
+    --foreground: 15 0.005 240;
     --card: 100 0 0;
-    --card-foreground: 22 0.02 250;
+    --card-foreground: 15 0.005 240;
     --popover: 100 0 0;
-    --popover-foreground: 22 0.02 250;
-    --primary: 52 0.22 258;
+    --popover-foreground: 15 0.005 240;
+    --primary: 65 0.22 45;
     --primary-foreground: 100 0 0;
-    --secondary: 93 0.025 230;
-    --secondary-foreground: 35 0.03 250;
-    --muted: 94 0.015 230;
-    --muted-foreground: 55 0.015 250;
-    --accent: 88 0.06 230;
-    --accent-foreground: 25 0.03 250;
+    --secondary: 28 0.07 240;
+    --secondary-foreground: 20 0.01 240;
+    --muted: 95 0.008 240;
+    --muted-foreground: 40 0.01 240;
+    --accent: 94 0.01 240;
+    --accent-foreground: 15 0.005 240;
     --destructive: 57 0.24 25;
     --destructive-foreground: 100 0 0;
     --success: 62 0.18 145;
     --success-foreground: 100 0 0;
     --warning: 76 0.18 70;
     --warning-foreground: 25 0.05 80;
-    --border: 91 0.012 240;
-    --input: 91 0.012 240;
-    --ring: 52 0.22 258;
+    --border: 88 0.01 240;
+    --input: 88 0.01 240;
+    --ring: 65 0.22 45;
     --radius: 0.625rem;
-    --sidebar-bg: 22 0.075 240;
+    --sidebar-bg: 18 0.22 40;
     --sidebar-fg: 97 0.005 240;
-    --sidebar-active: 30 0.09 240;
-    --sidebar-muted: 75 0.02 240;
-    --chart-1: 52 0.22 258;
+    --sidebar-active: 28 0.28 42;
+    --sidebar-muted: 75 0.06 40;
+    --chart-1: 65 0.22 45;
     --chart-2: 60 0.18 188;
     --chart-3: 57 0.24 25;
     --chart-4: 62 0.18 145;
@@ -64,42 +64,42 @@
   color: oklch(var(--sidebar-fg) / 0.75);
 }
 .sidebar-nav-item:hover {
-  background: oklch(var(--sidebar-active));
+  background: oklch(30 0.28 42);
   color: oklch(var(--sidebar-fg));
 }
 .sidebar-nav-item.active {
-  background: oklch(var(--sidebar-active));
+  background: oklch(30 0.28 42);
   color: oklch(var(--sidebar-fg));
 }
 
 /* Status badge helpers */
 .badge-scheduled {
-  @apply bg-blue-100 text-blue-700;
+  @apply bg-blue-100 text-blue-800;
 }
 .badge-confirmed {
-  @apply bg-green-100 text-green-700;
+  @apply bg-green-100 text-green-800;
 }
 .badge-completed {
-  @apply bg-gray-100 text-gray-600;
+  @apply bg-slate-100 text-slate-700;
 }
 .badge-cancelled {
-  @apply bg-red-100 text-red-600;
+  @apply bg-red-100 text-red-800;
 }
 .badge-active {
-  @apply bg-emerald-100 text-emerald-700;
+  @apply bg-emerald-100 text-emerald-800;
 }
 .badge-pending {
-  @apply bg-yellow-100 text-yellow-700;
+  @apply bg-yellow-100 text-yellow-800;
 }
 .badge-final {
-  @apply bg-green-100 text-green-700;
+  @apply bg-green-100 text-green-800;
 }
 .badge-high {
-  @apply bg-red-100 text-red-700;
+  @apply bg-red-100 text-red-800;
 }
 .badge-low {
-  @apply bg-orange-100 text-orange-700;
+  @apply bg-orange-100 text-orange-800;
 }
 .badge-normal {
-  @apply bg-gray-100 text-gray-600;
+  @apply bg-slate-100 text-slate-700;
 }

@@ -105,12 +105,12 @@ export default function Layout({
       {/* Sidebar */}
       <aside
         className="w-64 flex-shrink-0 flex flex-col"
-        style={{ background: "oklch(22 0.075 240)" }}
+        style={{ background: "oklch(18 0.22 40)" }}
       >
         {/* Brand */}
         <div
           className="px-4 py-5 border-b"
-          style={{ borderColor: "oklch(30 0.09 240)" }}
+          style={{ borderColor: "oklch(28 0.28 42)" }}
         >
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
@@ -118,7 +118,7 @@ export default function Layout({
             </div>
             <div>
               <p className="text-sm font-bold text-white">MediCore HMS</p>
-              <p className="text-xs" style={{ color: "oklch(75 0.02 240)" }}>
+              <p className="text-xs" style={{ color: "oklch(75 0.06 40)" }}>
                 Hospital Management
               </p>
             </div>
@@ -135,6 +135,7 @@ export default function Layout({
                 type="button"
                 key={item.page}
                 onClick={() => onNavigate(item.page)}
+                data-ocid={`nav.${item.page}.link`}
                 className={`sidebar-nav-item w-full text-left ${isActive ? "active" : ""}`}
               >
                 <Icon className="w-4 h-4 flex-shrink-0" />
@@ -152,7 +153,7 @@ export default function Layout({
         {/* User + Logout */}
         <div
           className="px-3 py-4 border-t"
-          style={{ borderColor: "oklch(30 0.09 240)" }}
+          style={{ borderColor: "oklch(28 0.28 42)" }}
         >
           <div className="flex items-center gap-3 mb-3 px-1">
             <Avatar className="w-8 h-8">
@@ -164,7 +165,7 @@ export default function Layout({
               <p className="text-sm font-medium text-white truncate">
                 {user.name}
               </p>
-              <p className="text-xs" style={{ color: "oklch(75 0.02 240)" }}>
+              <p className="text-xs" style={{ color: "oklch(75 0.06 40)" }}>
                 <RoleIcon className="w-3 h-3 inline mr-1" />
                 {ROLE_LABELS[user.role]}
               </p>
@@ -173,6 +174,7 @@ export default function Layout({
           <button
             type="button"
             onClick={onLogout}
+            data-ocid="nav.logout.button"
             className="sidebar-nav-item w-full text-left"
           >
             <LogOut className="w-4 h-4" />
@@ -184,19 +186,33 @@ export default function Layout({
       {/* Main */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Top bar */}
-        <header className="bg-white border-b border-border px-6 py-3 flex items-center gap-4 flex-shrink-0">
+        <header
+          className="border-b px-6 py-3 flex items-center gap-4 flex-shrink-0"
+          style={{
+            background: "oklch(22 0.20 42)",
+            borderColor: "oklch(30 0.26 42)",
+          }}
+        >
           <div className="flex-1">
             <input
-              className="w-80 px-4 py-2 rounded-full bg-secondary border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+              className="w-80 px-4 py-2 rounded-full text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/30"
+              style={{
+                background: "oklch(28 0.18 42)",
+                borderWidth: "1px",
+                borderStyle: "solid",
+                borderColor: "oklch(35 0.22 42)",
+              }}
               placeholder="Search patients, schedules…"
             />
           </div>
           <button
             type="button"
             onClick={() => onNavigate("notifications")}
-            className="relative p-2 rounded-lg hover:bg-secondary transition-colors"
+            data-ocid="header.notifications.button"
+            className="relative p-2 rounded-lg transition-colors"
+            style={{ color: "oklch(85 0.06 40)" }}
           >
-            <Bell className="w-5 h-5 text-muted-foreground" />
+            <Bell className="w-5 h-5" />
             {unreadCount > 0 && (
               <span className="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-[10px] rounded-full flex items-center justify-center">
                 {unreadCount}
@@ -210,10 +226,10 @@ export default function Layout({
               </AvatarFallback>
             </Avatar>
             <div className="hidden md:block">
-              <p className="text-sm font-medium text-foreground leading-tight">
+              <p className="text-sm font-medium text-white leading-tight">
                 {user.name}
               </p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs" style={{ color: "oklch(75 0.06 40)" }}>
                 {ROLE_LABELS[user.role]}
                 {user.specialty ? ` · ${user.specialty}` : ""}
               </p>
