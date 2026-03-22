@@ -1,0 +1,105 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Medical blue/white palette - OKLCH tokens */
+    --background: 96.5 0.018 230;
+    --foreground: 22 0.02 250;
+    --card: 100 0 0;
+    --card-foreground: 22 0.02 250;
+    --popover: 100 0 0;
+    --popover-foreground: 22 0.02 250;
+    --primary: 52 0.22 258;
+    --primary-foreground: 100 0 0;
+    --secondary: 93 0.025 230;
+    --secondary-foreground: 35 0.03 250;
+    --muted: 94 0.015 230;
+    --muted-foreground: 55 0.015 250;
+    --accent: 88 0.06 230;
+    --accent-foreground: 25 0.03 250;
+    --destructive: 57 0.24 25;
+    --destructive-foreground: 100 0 0;
+    --success: 62 0.18 145;
+    --success-foreground: 100 0 0;
+    --warning: 76 0.18 70;
+    --warning-foreground: 25 0.05 80;
+    --border: 91 0.012 240;
+    --input: 91 0.012 240;
+    --ring: 52 0.22 258;
+    --radius: 0.625rem;
+    --sidebar-bg: 22 0.075 240;
+    --sidebar-fg: 97 0.005 240;
+    --sidebar-active: 30 0.09 240;
+    --sidebar-muted: 75 0.02 240;
+    --chart-1: 52 0.22 258;
+    --chart-2: 60 0.18 188;
+    --chart-3: 57 0.24 25;
+    --chart-4: 62 0.18 145;
+    --chart-5: 76 0.18 70;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+/* Sidebar custom styles */
+.sidebar-nav-item {
+  @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150;
+  color: oklch(var(--sidebar-fg) / 0.75);
+}
+.sidebar-nav-item:hover {
+  background: oklch(var(--sidebar-active));
+  color: oklch(var(--sidebar-fg));
+}
+.sidebar-nav-item.active {
+  background: oklch(var(--sidebar-active));
+  color: oklch(var(--sidebar-fg));
+}
+
+/* Status badge helpers */
+.badge-scheduled {
+  @apply bg-blue-100 text-blue-700;
+}
+.badge-confirmed {
+  @apply bg-green-100 text-green-700;
+}
+.badge-completed {
+  @apply bg-gray-100 text-gray-600;
+}
+.badge-cancelled {
+  @apply bg-red-100 text-red-600;
+}
+.badge-active {
+  @apply bg-emerald-100 text-emerald-700;
+}
+.badge-pending {
+  @apply bg-yellow-100 text-yellow-700;
+}
+.badge-final {
+  @apply bg-green-100 text-green-700;
+}
+.badge-high {
+  @apply bg-red-100 text-red-700;
+}
+.badge-low {
+  @apply bg-orange-100 text-orange-700;
+}
+.badge-normal {
+  @apply bg-gray-100 text-gray-600;
+}
